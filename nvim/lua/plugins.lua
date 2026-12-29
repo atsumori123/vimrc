@@ -23,7 +23,6 @@ vim.cmd('packadd cfilter')
 ----------------------------------------
 -- Define load plugin
 ----------------------------------------
--- plug('vim-lucius')
 plug('iceberg.vim')
 plug('glog.vim')
 plug('gr.vim')
@@ -32,8 +31,7 @@ plug('popupmarks.vim')
 plug('nexusfile.vim')
 plug('stline.vim')
 plug('winbuf.vim')
---plug('gitsigns.nvim')
-plug('mason.nvim')
+plug('niftybox.vim')
 
 ----------------------------------------
 -- Define plugin loading configuration
@@ -81,62 +79,47 @@ local function load_config()
 
 	-- atsumori123/winbuf.vim
 	if IsEnable('winbuf.vim') then
-		map('n', '<leader>b', '<Plug>(wb-buffer-list)<CR>', opts)
-		map('n', 'q', '<Plug>(wb-buffer-close)<CR>', opts)
-		map('n', '<C-q>', '<Plug>(wb-buffer-close_all)<CR>', opts)
-		map('n', '<C-l>', '<Plug>(wb-next-buffer)<CR>', opts)
-		map('n', '<C-h>', '<Plug>(wb-prev-buffer)<CR>', opts)
-		map('n', '<TAB>', '<Plug>(wb-next-window)<CR>', opts)
-		map('n', '<S-TAB>', '<Plug>(wb-prev-window)<CR>', opts)
-		map('n', '@', '<Plug>(wb-special-window)<CR>', opts)
-		map('n', '<C-w>s', '<Plug>(wb-resize-window)<CR>', opts)
-		map('n', '<C-t>', '<Plug>(wb-toggle-terminal)<CR>', opts)
-		map('t', '<C-t>', '<Plug>(wb-toggle-terminal)<CR>', opts)
-		map('n', '<C-p>', '<Plug>(wb-toggle-preview)<CR>', opts)
-		map('n', 'f', '<Plug>(wb-easymotion)<CR>', opts)
-		map('n', '<F3>', '<Plug>(wb-taglist)<CR>', opts)
-		map('n', '<leader>q', '<Plug>(wb-toggle-quickfix)<CR>', opts)
-		vim.g.winbuf_taglist_enable = 1
-		vim.g.winbuf_easymotion_enable = 1
 		vim.g.winbuf_switch_all_window = 1
 		vim.g.winbuf_shell_type = vim.o.shell
+		map('n', '<leader>b', ':<C-u>call buffer#list()<CR>', opts)
+		map('n', 'q',         ':<C-u>call buffer#close(0)<CR>', opts)
+		map('n', '<C-q>',     ':<C-u>call buffer#close(1)<CR>', opts)
+		map('n', '<C-l>',     ':<C-u>call switch_buffer#switch_buffer(1)<CR>', opts)
+		map('n', '<C-h>',     ':<C-u>call switch_buffer#switch_buffer(-1)<CR>', opts)
+		map('n', '<TAB>',     ':<C-u>call switch_window#switch_window(1)<CR>', opts)
+		map('n', '<S-TAB>',   ':<C-u>call switch_window#switch_window(-1)<CR>', opts)
+		map('n', '@',         ':<C-u>call switch_window#switch_special_window()<CR>', opts)
+		map('n', '<C-w>s',    ':<C-u>call resize_window#resize_window()<CR>', opts)
+		map('n', '<C-t>',     ':<C-u>call terminal#toggle_terminal()<CR>', opts)
+		map('t', '<C-t>',     [[<C-\><C-n><Cmd>call terminal#toggle_terminal()<CR>]], opts)
+		map('n', '<C-p>',     ':<C-u>call quickfix#toggle_preview()<CR>', opts)
+		map('n', '<leader>q', ':<C-u>call quickfix#toggle_quickfix()<CR>', opts)
+	end
+
+	-- atsumori123/niftybox.vim
+	if IsEnable('niftybox.vim') then
+		vim.g.niftybox_easymotion_enable = 1
+		vim.g.niftybox_taglist_enable = 1
+		map('n', 'f',         ':<C-u>call easymotion#start()<CR>', opts)
+		map('n', '<F3>',      ':<C-u>call taglist#open()<CR>', opts)
 	end
 
 	-- atsumori123/nexusfile.vim
 	if IsEnable('nexusfile.vim') then
-		map('n', '\\', ':execute "NXExplorer ".expand("%:p:h")<CR>', opts)
-		map('n', '<C-e>', ':execute "NXFinder c:/Users/atsu3/vimplugins"<CR>', opts)
+		map('n', '\\',        ':execute "NXExplorer ".expand("%:p:h")<CR>', opts)
+		map('n', '<C-e>',  	  ':execute "NXFinder /home/u26/vimplugins"<CR>', opts)
 		map('n', '<leader>l', ':NXMru<CR>', opts)
 	end
 
 	-- atsumori123/popupmarks.vim
 	if IsEnable('popupmarks.vim') then
 		map('n', '<leader>m', ':OpenMarks<CR>', opts)
-		map('n', 'ma', ':EditMarks Add<CR>', opts)
-		map('n', 'md', ':EditMarks Del<CR>', opts)
-		map('n', 'me', ':EditMarks Edit<CR>', opts)
+		map('n', '<leader>M', ':EditMarks Add<CR>', opts)
 	end
 
 	-- atsumori123/glog.vim
 	if IsEnable('glog.vim') then
-		vim.g.gsign_disable = 1
-	end
-
-	-- lewis6991/gitsigns.nvim
-	if IsEnable('gitsigns.nvim') then
-		require('gitsigns').setup()
-	end
-
-	-- williamboman/mason.nvim
-	if IsEnable('mason.nvim') then
-		require("mason").setup()
-	end
-
-	-- neovim/nvim-lspconfig
-	if IsEnable('nvim-lspconfig') then
-		local lspconfig = require("lspconfig")
-		lspconfig.clangd.setup({})
-		vim.diagnostic.disable()
+		vim.g.gsign_disable = 0
 	end
 
 	-- replace

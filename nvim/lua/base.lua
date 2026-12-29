@@ -109,8 +109,16 @@ vim.opt.tags = './tags;$HOME'
 --  IME
 -- -------------------------------------
 --ノーマルモードに戻るときIMEをOFFにする
-vim.cmd('autocmd InsertLeave * :call system("zenhan 0")')
-vim.cmd('autocmd CmdlineLeave * :call system("zenhan 0")')
+vim.g.zenhan = vim.fn.exepath('zenhan.exe')
+if vim.g.zenhan ~= '' then
+	local zenhan_group = vim.api.nvim_create_augroup('Zenhan', { clear = true })
+	vim.api.nvim_create_autocmd('InsertLeave', {
+		group = zenhan_group,
+		callback = function()
+			vim.fn.jobstart({ vim.g.zenhan, '0' }, { detach = true })
+		end,
+	})
+end
 
 -- -------------------------------------
 --  python
