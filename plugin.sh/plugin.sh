@@ -9,13 +9,13 @@ plugindir="$HOME/vimplugins"
 # Define plugins
 #---------------------------------------
 plugins=()
-	plugins+=("cocoon/iceberg.vim")
+	plugins+=("cocopon/iceberg.vim")
 	plugins+=("vim-jp/vimdoc-ja")
 	plugins+=("atsumori123/stline.vim")
 	plugins+=("atsumori123/gr.vim")
 	plugins+=("atsumori123/unmemorable.vim")
 	plugins+=("atsumori123/nexusfile.vim")
-	plugins+=("atsumori123/oldfiles.nvim")
+	plugins+=("atsumori123/niftybox.vim")
 	plugins+=("atsumori123/glog.vim")
 	plugins+=("atsumori123/winbuf.vim")
 	plugins+=("atsumori123/popupmarks.vim")
