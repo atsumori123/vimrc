@@ -10,7 +10,7 @@ plugindir="$HOME/vimplugins"
 #---------------------------------------
 plugins=()
 	plugins+=("cocopon/iceberg.vim")
-	plugins+=("vim-jp/vimdoc-ja")
+#	plugins+=("vim-jp/vimdoc-ja")
 	plugins+=("atsumori123/stline.vim")
 	plugins+=("atsumori123/gr.vim")
 	plugins+=("atsumori123/unmemorable.vim")
@@ -19,7 +19,6 @@ plugins=()
 	plugins+=("atsumori123/glog.vim")
 	plugins+=("atsumori123/winbuf.vim")
 	plugins+=("atsumori123/popupmarks.vim")
-	plugins+=("atsumori123/scripts.vim")
 
 #---------------------------------------
 # Script

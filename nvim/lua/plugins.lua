@@ -104,6 +104,8 @@ local function load_config()
 		vim.g.niftybox_taglist_enable = 1
 		map('n', 'f',         ':<C-u>call easymotion#start()<CR>', opts)
 		map('n', '<F3>',      ':<C-u>call taglist#open()<CR>', opts)
+		map('n', '<leader>r', ':Replace<CR>', opts)
+		map('x', '<leader>r', ':Replace<CR>', opts)
 	end
 
 	-- atsumori123/nexusfile.vim
@@ -123,10 +125,6 @@ local function load_config()
 	if IsEnable('glog.vim') then
 		vim.g.gsign_disable = 0
 	end
-
-	-- replace
-	map('n', '<leader>r', ':<C-u>source ~/vimplugins/scripts.vim/replace.vim<CR>:call Replace("n")<CR>', opts)
-	map('x', '<leader>r', ':<C-u>source ~/vimplugins/scripts.vim/replace.vim<CR>:call Replace("v")<CR>', opts)
 end
 
 ----------------------------------------
