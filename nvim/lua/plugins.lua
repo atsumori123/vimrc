@@ -73,6 +73,8 @@ local function load_config()
 
 	-- atsumori123/unmemorable.vim
 	if IsEnable('unmemorable.vim') then
+		vim.g.unmemorable_auto_complete_enable = 1
+		vim.g.unmemorable_osc52yank = 0
 		map('n', '<leader>t', ':Unmemorable<CR>', opts)
 		map('v', '<leader>t', ':Unmemorable<CR>', opts)
 	end

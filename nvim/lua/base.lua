@@ -45,7 +45,7 @@ vim.opt.title = true
 -- 現在の行を強調表示
 vim.opt.cursorline = true
 -- 現在の桁を強調表示
---vim.opt.cursorcolumn = true
+vim.opt.cursorcolumn = true
 -- C言語風にインデント
 vim.opt.smartindent = true
 -- 括弧の連携
@@ -59,7 +59,7 @@ vim.opt.virtualedit = {'onemore', 'block'}
 --" 全て大文字の変数の値をviminfoに記録する
 --vim.opt.viminfo = true
 -- 折り畳みを無効
-vim.opt.foldenable = false
+--vim.opt.foldenable = false
 -- 不可視文字(tab,行末)の設定
 vim.opt.list = false
 -- 不可視文字に使う文字
